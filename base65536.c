@@ -343,8 +343,8 @@ int codepoint_to_utf8 (int unicode, char* buf) {
                 buf[1] = 0x80 | (unicode     & 0x3f);
                 buf[2] = '\0';
                 return 2;
-        } else if (unicode >=0xd800 && unicode < 0x8000) {
-		return 0; /*is invalid code block*/
+        } else if (unicode >=0xd800 && unicode < 0xdfff) {
+                return 0; /*is invalid code block*/
         } else if (unicode < 0x10000) {
                 buf[0] = 0xe0 | (unicode>>12 & 0x0f);
                 buf[1] = 0x80 | (unicode>> 6 & 0x3f);
